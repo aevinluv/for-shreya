@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>for shreya ♡</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    :root {
+      --black: #050505;
+      --white: #f8f6f2;
+      --lavender: #d8b4fe;
+      --pink: #f9a8d4;
+      --soft-lilac: #c8a2c8;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--black);
+      color: var(--white);
+      font-family: "Times New Roman", Times, serif !important;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 72% 15%, rgba(249,168,212,0.18), transparent 28%),
+        radial-gradient(circle at 40% 80%, rgba(216,180,254,0.14), transparent 28%),
+        radial-gradient(circle at 20% 40%, rgba(255,255,255,0.06), transparent 24%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .site {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+    }
+
+    aside {
+      min-height: 100vh;
+      border-right: 1px solid rgba(255,255,255,0.1);
+      background: rgba(10,10,10,0.65);
+      backdrop-filter: blur(10px);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-size: 2rem;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      background: none;
+      border: 0;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+      margin-bottom: 90px;
+    }
+
+    .heart { color: var(--pink); }
+
+    nav { display: flex; flex-direction: column; gap: 20px; }
+
+    .nav-btn {
+      text-align: left;
+      background: transparent;
+      color: rgba(255,255,255,0.75);
+      border: 0;
+      padding: 14px 20px;
+      border-radius: 18px;
+      font-family: inherit;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .midnight-locked .midnight-card {
+      filter: blur(14px);
+      opacity: 0.45;
+      transform: scale(0.985);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .midnight-lock-screen {
+      position: fixed;
+      left: 260px;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      z-index: 45;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,10,0.18);
+      backdrop-filter: none;
+      pointer-events: none;
+    }
+
+    body.midnight-active.midnight-locked .midnight-lock-screen {
+      display: flex;
+    }
+
+    .midnight-lock-message {
+      padding: 22px 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(216,180,254,0.22);
+      background: rgba(0,0,0,0.58);
+      color: rgba(255,255,255,0.82);
+      letter-spacing: 0.16em;
+      text-align: center;
+      box-shadow: 0 0 60px rgba(147,197,253,0.18);
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      background: linear-gradient(90deg, rgba(249,168,212,0.16), rgba(216,180,254,0.14));
+      color: white;
+    }
+
+    .nav-btn.active::after {
+      content: "●";
+      float: right;
+      color: var(--pink);
+    }
+
+    .small-note {
+      color: rgba(255,255,255,0.5);
+      line-height: 1.5;
+      font-size: 0.95rem;
+    }
+
+    main {
+      min-height: 100vh;
+      padding: 56px;
+      display: flex;
+      align-items: center;
+    }
+
+    .content {
+      width: 100%;
+      max-width: 1120px;
+      margin: auto;
+    }
+
+    .mobile-nav { display: none; }
+
+    .section {
+      display: none;
+      animation: fadeUp 0.38s ease both;
+    }
+
+    .section.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tag {
+      color: var(--lavender);
+      letter-spacing: 0.14em;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+      text-shadow: 0 0 8px rgba(216,180,254,0.35);
+    }
+
+    h1 {
+      font-family: "Times New Roman", Times, serif !important;
+      font-size: clamp(3.2rem, 8vw, 6.8rem);
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      margin: 0 0 32px;
+    }
+
+    .line {
+      width: 66px;
+      height: 1px;
+      background: var(--lavender);
+      margin-bottom: 40px;
+    }
+
+    .text-block {
+      max-width: 680px;
+      color: rgba(255,255,255,0.82);
+      line-height: 1.45;
+      letter-spacing: 0.03em;
+    }
+
+    .main-text {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 300;
+      margin: 0 0 18px;
+    }
+
+    .sub-text {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.58);
+      margin-bottom: 18px;
+    }
+
+    .cursor { color: var(--pink); }
+
+    button, textarea {
+      font-family: "Times New Roman", Times, serif !important;
+    }
+
+    .button-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 44px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      border-radius: 999px;
+      padding: 14px 28px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: transparent;
+      color: white;
+      cursor: pointer;
+      transition: 0.25s;
+      font-size: 1rem;
+    }
+
+    .pill.primary {
+      background: white;
+      color: black;
+      border-color: white;
+    }
+
+    .pill:hover { background: rgba(255,255,255,0.1); }
+    .pill.primary:hover { background: #fbcfe8; border-color: #fbcfe8; }
+
+    .music-btn {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 20;
+      background: white;
+      color: black;
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .tiny-secret {
+      color: rgba(249,168,212,0.68);
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      font-size: 1rem;
+      margin-top: 8px;
+    }
+
+    .secret-message {
+      display: none;
+      color: var(--lavender);
+      font-size: 1rem;
+      animation: fadeUp 0.35s ease both;
+    }
+
+    .secret-message.show { display: block; }
+
+    .chat-box, .truth-box, .question-card, .final-card {
+      border: 1px solid rgba(255,255,255,0.1);
+      background: linear-gradient(135deg, rgba(255,255,255,0.035), rgba(216,180,254,0.035));
+      border-radius: 28px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+    }
+
+    .chat-box {
+      max-width: 560px;
+      min-height: 280px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bubble {
+      max-width: 85%;
+      padding: 12px 16px;
+      border-radius: 18px;
+      animation: fadeUp 0.25s ease both;
+    }
+
+    .bubble.left {
+      background: linear-gradient(90deg, rgba(249,168,212,0.14), rgba(216,180,254,0.14));
+      color: rgba(255,255,255,0.58);
+    }
+
+    .bubble.right {
+      background: #fbcfe8;
+      color: black;
+      margin-left: auto;
+    }
+
+    .truth-box {
+      min-height: 190px;
+      display: flex;
+      align-items: center;
+      padding: 36px;
+      margin-bottom: 28px;
+      max-width: 900px;
+    }
+
+    .truth-line {
+      font-size: clamp(2.2rem, 5vw, 4.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      margin: 0;
+      animation: fadeUp 0.3s ease both;
+    }
+
+    .colors-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 28px;
+    }
+
+    .color-card { text-align: center; }
+
+    .swatch {
+      aspect-ratio: 3 / 4;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+    }
+
+    .swatch-name {
+      color: rgba(255,255,255,0.85);
+      letter-spacing: 0.08em;
+      font-size: 1.25rem;
+      margin-top: 18px;
+    }
+
+    .questions-wrap { max-width: 900px; display: grid; gap: 28px; }
+    .question-card { padding: 24px; }
+
+    .question-card p {
+      font-size: 1.35rem;
+      line-height: 1.45;
+      color: rgba(255,255,255,0.88);
+      margin: 0 0 16px;
+      font-weight: 300;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      resize: vertical;
+      border-radius: 20px;
+      background: rgba(0,0,0,0.32);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 16px;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    textarea:focus { border-color: rgba(249,168,212,0.55); }
+    textarea::placeholder { color: rgba(255,255,255,0.3); }
+
+    .status { margin-top: 16px; color: var(--lavender); }
+    .status.error { color: var(--pink); }
+
+    .final-card {
+      position: relative;
+      overflow: hidden;
+      max-width: 760px;
+      padding: 34px;
+      color: rgba(255,255,255,0.78);
+      font-size: 1.2rem;
+      line-height: 1.55;
+      letter-spacing: 0.03em;
+    }
+
+    .lilac-svg { width: 130px; height: 130px; }
+
+    .final-card .lilac-svg {
+      position: absolute;
+      right: -30px;
+      top: -32px;
+      opacity: 0.22;
+    }
+
+    .bg-lilac {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.38;
+      filter: brightness(1.1);
+      animation: floatBranch 10s ease-in-out infinite;
+    }
+
+    .bg-lilac.one { right: -30px; top: 30px; width: 320px; transform: rotate(12deg); }
+    .bg-lilac.two { left: -80px; bottom: -80px; width: 260px; opacity: 0.2; animation-duration: 12s; transform: rotate(-30deg); }
+
+    @keyframes floatBranch {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 18px; }
+    }
+
+    .petal {
+      position: fixed;
+      z-index: 1;
+      pointer-events: none;
+      width: 9px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(216,180,254,0.35);
+      animation: drift linear infinite;
+    }
+
+    .night-hint {
+      position: fixed;
+      left: 26px;
+      bottom: 22px;
+      z-index: 21;
+      color: rgba(210,220,255,0.42);
+      font-size: 0.95rem;
+      letter-spacing: 0.14em;
+      cursor: default;
+      transition: 0.35s ease;
+      text-shadow: 0 0 18px rgba(147,197,253,0.12);
+    }
+
+    .night-hint::after {
+      content: " ☾";
+      opacity: 0.55;
+    }
+
+    .night-hint:hover {
+      color: rgba(235,240,255,0.72);
+      transform: translateX(4px);
+      text-shadow: 0 0 18px rgba(199,210,254,0.28);
+    }
+
+    body.midnight-unlocked { background: #020205; }
+
+    body.midnight-active .site {
+      background:
+        radial-gradient(circle at 72% 20%, rgba(255,255,255,0.10), transparent 7%),
+        radial-gradient(circle at 70% 21%, rgba(165,180,252,0.18), transparent 18%),
+        linear-gradient(to bottom, rgba(3,8,26,0.82), rgba(2,4,18,0.95) 58%, rgba(1,2,8,1)),
+        linear-gradient(135deg, #020617, #050315 55%, #02010a);
+      position: relative;
+    }
+
+    body.midnight-active .site::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 25% 20%, rgba(255,255,255,0.45) 1px, transparent 1.6px),
+        radial-gradient(circle at 62% 12%, rgba(255,255,255,0.35) 1px, transparent 1.5px),
+        radial-gradient(circle at 82% 34%, rgba(255,255,255,0.34) 1px, transparent 1.4px),
+        radial-gradient(circle at 38% 48%, rgba(216,180,254,0.25) 1px, transparent 1.5px),
+        linear-gradient(to top, rgba(6,10,26,0.95), transparent 38%);
+      background-size: 320px 220px, 430px 260px, 500px 300px, 360px 260px, 100% 100%;
+      animation: starSlide 40s linear infinite;
+    }
+
+    body.midnight-active .site::after {
+      content: "";
+      position: fixed;
+      left: 260px;
+      right: 0;
+      bottom: 0;
+      height: 36vh;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 78% 66%, rgba(255,220,170,0.18), transparent 4%),
+        radial-gradient(ellipse at 64% 71%, rgba(255,220,170,0.13), transparent 3%),
+        linear-gradient(170deg, transparent 0 42%, rgba(4,8,22,0.82) 43% 58%, transparent 59%),
+        linear-gradient(160deg, transparent 0 55%, rgba(0,0,0,0.82) 56% 74%, transparent 75%),
+        repeating-linear-gradient(0deg, rgba(147,197,253,0.055) 0 1px, transparent 1px 12px),
+        linear-gradient(to bottom, transparent, rgba(5,10,26,0.78));
+      opacity: 0.9;
+      filter: blur(0.2px);
+    }
+
+    body.midnight-active aside {
+      background: rgba(2,6,23,0.62);
+      border-right-color: rgba(165,180,252,0.16);
+      box-shadow: 18px 0 60px rgba(0,0,0,0.28);
+      backdrop-filter: blur(18px);
+    }
+
+    body.midnight-active aside .brand {
+      color: rgba(240,245,255,0.95);
+      text-shadow: 0 0 18px rgba(199,210,254,0.34);
+      font-style: italic;
+    }
+
+    body.midnight-active aside .nav-btn.active,
+    body.midnight-active aside .nav-btn:hover {
+      background: rgba(99,102,241,0.16);
+      box-shadow: inset 0 0 28px rgba(147,197,253,0.06), 0 0 30px rgba(147,197,253,0.07);
+    }
+
+    body.midnight-active .bg-lilac,
+    body.midnight-active .petal {
+      opacity: 0.02;
+    }
+
+    body.midnight-active .music-btn {
+      background: rgba(10,15,35,0.72);
+      color: rgba(240,245,255,0.92);
+      border: 1px solid rgba(165,180,252,0.18);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 0 35px rgba(147,197,253,0.14);
+    }
+
+    body.midnight-unlocked::before {
+      background:
+        radial-gradient(circle at 78% 16%, rgba(255,255,255,0.16), transparent 10%),
+        radial-gradient(circle at 70% 12%, rgba(216,180,254,0.18), transparent 30%),
+        radial-gradient(circle at 20% 82%, rgba(249,168,212,0.09), transparent 26%),
+        linear-gradient(180deg, #010104, #05030a, #07050d, #050505);
+    }
+
+    .star {
+      position: fixed;
+      z-index: 1;
+      pointer-events: none;
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.75);
+      box-shadow: 0 0 8px rgba(216,180,254,0.8);
+      animation: twinkle ease-in-out infinite;
+      display: none;
+    }
+
+    body.midnight-unlocked .star { display: block; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.18; transform: scale(0.8); }
+      50% { opacity: 0.95; transform: scale(1.4); }
+    }
+
+    .midnight-card {
+      position: relative;
+      overflow: visible;
+      width: min(100%, 1120px);
+      min-height: 650px;
+      border: 0;
+      background: transparent;
+      border-radius: 0;
+      padding: 0;
+      color: rgba(225,232,255,0.86);
+      box-shadow: none;
+      backdrop-filter: none;
+      font-family: Georgia, serif;
+      isolation: isolate;
+    }
+
+    .midnight-card::before {
+      content: "";
+      position: absolute;
+      inset: -80px -120px -80px -120px;
+      background:
+        radial-gradient(circle at 35% 30%, rgba(147,197,253,0.10), transparent 20%),
+        radial-gradient(circle at 72% 20%, rgba(216,180,254,0.11), transparent 24%);
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    .midnight-card::after {
+      content: "";
+      position: absolute;
+      inset: -40px;
+      background: radial-gradient(circle at var(--mx, 45%) var(--my, 45%), rgba(147,197,253,0.09), transparent 28%);
+      pointer-events: none;
+      z-index: -1;
+      transition: 0.15s linear;
+    }
+
+    @keyframes starSlide {
+      from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; }
+      to { background-position: 320px 220px, -430px 260px, 500px -300px, -360px -260px, 0 0; }
+    }
+
+    .moon {
+      position: absolute;
+      top: 92px;
+      right: clamp(58px, 12vw, 170px);
+      width: clamp(86px, 10vw, 130px);
+      height: clamp(86px, 10vw, 130px);
+      border-radius: 50%;
+      background: transparent;
+      box-shadow:
+        -16px 7px 0 2px rgba(238,242,255,0.96),
+        -19px 9px 18px rgba(238,242,255,0.42),
+        -24px 12px 55px rgba(147,197,253,0.20);
+      opacity: 0.95;
+      transform: rotate(-18deg);
+      animation: moonFloat 10s ease-in-out infinite;
+    }
+
+    .moon::after {
+      content: "";
+      position: absolute;
+      left: -24px;
+      top: 12px;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.22), transparent 55%);
+      filter: blur(10px);
+      opacity: 0.75;
+    }
+
+    @keyframes moonFloat {
+      0%,100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(10px) rotate(-4deg); }
+    }
+
+    .cloud {
+      position: absolute;
+      height: 120px;
+      width: 430px;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 26% 50%, rgba(255,255,255,0.10), transparent 38%),
+        radial-gradient(circle at 55% 45%, rgba(255,255,255,0.075), transparent 42%),
+        linear-gradient(90deg, transparent, rgba(255,255,255,0.055), transparent);
+      filter: blur(20px);
+      opacity: 0.38;
+      pointer-events: none;
+      animation: cloudMove 28s ease-in-out infinite;
+    }
+
+    .cloud.one { top: 130px; left: 42%; }
+    .cloud.two { bottom: 170px; right: -100px; animation-duration: 34s; opacity: 0.25; }
+
+    @keyframes cloudMove {
+      0%,100% { transform: translateX(0); }
+      50% { transform: translateX(95px); }
+    }
+
+    .midnight-title {
+      position: relative;
+      font-size: clamp(4.8rem, 10vw, 8.5rem);
+      margin: 0 0 8px;
+      letter-spacing: 0.035em;
+      color: rgba(238,242,255,0.98);
+      text-shadow: 0 0 26px rgba(199,210,254,0.42);
+      font-family: "Brush Script MT", "Segoe Script", "Lucida Handwriting", Georgia, serif !important;
+      font-weight: 300;
+      z-index: 2;
+    }
+
+    .midnight-title::after {
+      content: "✦";
+      font-family: Georgia, serif;
+      font-size: 2.6rem;
+      color: rgba(230,235,255,0.92);
+      margin-left: 16px;
+      text-shadow: 0 0 24px rgba(199,210,254,0.75);
+      animation: twinkle 2.6s ease-in-out infinite;
+    }
+
+    .midnight-sub {
+      position: relative;
+      color: rgba(220,225,255,0.72);
+      letter-spacing: 0.18em;
+      margin: 0 0 44px 28px;
+      font-size: 1.02rem;
+      z-index: 2;
+      line-height: 1.7;
+    }
+
+    .midnight-tabs {
+      position: relative;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 0 0 34px;
+      z-index: 2;
+    }
+
+    .midnight-tab {
+      border: 1px solid rgba(165,180,252,0.24);
+      background: rgba(2,6,23,0.42);
+      color: rgba(235,240,255,0.82);
+      border-radius: 14px;
+      padding: 14px 28px;
+      cursor: pointer;
+      transition: 0.25s;
+      letter-spacing: 0.04em;
+      backdrop-filter: blur(12px);
+      font-family: Georgia, serif !important;
+      box-shadow: inset 0 0 22px rgba(147,197,253,0.025);
+    }
+
+    .midnight-tab:hover,
+    .midnight-tab.active {
+      background: rgba(99,102,241,0.16);
+      color: white;
+      box-shadow: 0 0 28px rgba(147,197,253,0.18), inset 0 0 24px rgba(147,197,253,0.05);
+      transform: translateY(-2px);
+    }
+
+    .midnight-panel {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 720px);
+      min-height: 350px;
+      border: 1px solid rgba(165,180,252,0.18);
+      background: rgba(4,8,28,0.45);
+      border-radius: 28px;
+      padding: clamp(28px, 4vw, 42px);
+      animation: fadeUp 0.35s ease both;
+      overflow: hidden;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 28px 90px rgba(0,0,0,0.42), inset 0 0 70px rgba(147,197,253,0.035);
+    }
+
+    .midnight-panel::before {
+      content: "✦  ···";
+      position: absolute;
+      top: 24px;
+      right: 28px;
+      color: rgba(230,235,255,0.74);
+      letter-spacing: 0.6em;
+      font-size: 1.4rem;
+      text-shadow: 0 0 20px rgba(147,197,253,0.6);
+    }
+
+    .midnight-panel::after {
+      content: "";
+      position: absolute;
+      right: 16px;
+      bottom: 0;
+      width: 170px;
+      height: 210px;
+      opacity: 0.26;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(165,180,252,0.85) 0 2px, transparent 3px),
+        radial-gradient(circle at 60% 34%, rgba(216,180,254,0.7) 0 2px, transparent 3px),
+        radial-gradient(circle at 44% 46%, rgba(165,180,252,0.7) 0 2px, transparent 3px),
+        linear-gradient(80deg, transparent 44%, rgba(165,180,252,0.8) 45% 46%, transparent 47%);
+      background-size: 70px 80px, 80px 90px, 90px 110px, 100% 100%;
+      filter: blur(0.2px);
+      pointer-events: none;
+    }
+
+    .midnight-panel h2 {
+      position: relative;
+      font-weight: 300;
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      margin: 0 0 22px;
+      color: rgba(235,240,255,0.95);
+      font-family: "Brush Script MT", "Segoe Script", "Lucida Handwriting", Georgia, serif !important;
+      z-index: 1;
+    }
+
+    .midnight-panel h2::after {
+      content: "";
+      display: block;
+      width: 100px;
+      height: 1px;
+      margin-top: 16px;
+      background: linear-gradient(90deg, rgba(199,210,254,0.9), transparent);
+    }
+
+    .midnight-line {
+      position: relative;
+      margin: 0 0 18px;
+      max-width: 590px;
+      font-size: clamp(1.08rem, 2.1vw, 1.28rem);
+      line-height: 1.75;
+      letter-spacing: 0.11em;
+      color: rgba(230,235,255,0.78);
+      opacity: 0;
+      transform: translateY(10px);
+      animation: lineIn 0.7s ease forwards;
+      z-index: 1;
+    }
+
+    .midnight-line:nth-of-type(2) { animation-delay: 0.18s; }
+    .midnight-line:nth-of-type(3) { animation-delay: 0.36s; }
+    .midnight-line:nth-of-type(4) { animation-delay: 0.54s; }
+
+    @keyframes lineIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .midnight-small {
+      position: relative;
+      color: rgba(165,180,252,0.48) !important;
+      font-size: 0.95rem !important;
+      letter-spacing: 0.18em;
+      text-transform: lowercase;
+      z-index: 1;
+    }
+
+    .midnight-player {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 620px);
+      margin-top: 34px;
+      padding: 18px 24px;
+      border-radius: 28px;
+      border: 1px solid rgba(165,180,252,0.15);
+      background: rgba(4,8,28,0.52);
+      backdrop-filter: blur(18px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 22px 80px rgba(0,0,0,0.35);
+    }
+
+    .midnight-player-title {
+      color: rgba(240,245,255,0.9);
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+    }
+
+    .midnight-player-sub {
+      color: rgba(220,225,255,0.45);
+      font-size: 0.85rem;
+      margin-top: 4px;
+    }
+
+    .play-orb {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(199,210,254,0.35);
+      display: grid;
+      place-items: center;
+      color: white;
+      box-shadow: 0 0 28px rgba(147,197,253,0.22);
+    }
+
+    @keyframes drift {
+      0% { transform: translateY(105vh) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.6; }
+      100% { transform: translateY(-10vh) rotate(240deg); opacity: 0; }
+    }
+
+    @media (max-width: 800px) {
+      .midnight-lock-screen { left: 0; top: 74px; }
+      .site { display: block; }
+      aside { display: none; }
+      main { padding: 120px 24px 90px; align-items: flex-start; }
+      .mobile-nav {
+        display: flex;
+        gap: 8px;
+        position: fixed;
+        top: 14px;
+        left: 14px;
+        right: 14px;
+        z-index: 30;
+        overflow-x: auto;
+        padding: 10px;
+        border-radius: 20px;
+        border: 1px solid rgba(255,255,255,0.1);
+        background: rgba(0,0,0,0.72);
+        backdrop-filter: blur(10px);
+      }
+      .mobile-nav .nav-btn {
+        flex: 0 0 auto;
+        padding: 12px 18px;
+        background: linear-gradient(90deg, rgba(249,168,212,0.14), rgba(216,180,254,0.14));
+      }
+      .mobile-nav .nav-btn.active { background: white; color: black; }
+      .mobile-nav .nav-btn.active::after { content: ""; }
+      h1 { font-size: 4rem; }
+      .colors-grid { grid-template-columns: repeat(2, 1fr); }
+      .music-btn { bottom: 18px; right: 18px; }
+      .bg-lilac.one { width: 230px; right: -70px; }
+      .bg-lilac.two { width: 210px; }
+    }
+  </style>
+</head>
+<body>
+  <audio id="audio" loop preload="auto">
+    <source src="https://files.catbox.moe/mcll8s.mp3" type="audio/mpeg" />
+  </audio>
+
+  <button class="music-btn" id="musicBtn">🔈 play music</button>
+
+  <div class="bg-lilac one" id="bgLilacOne"></div>
+  <div class="bg-lilac two" id="bgLilacTwo"></div>
+
+  <div id="petals"></div>
+  <div id="stars"></div>
+  <div class="night-hint" id="nightHint">02:14 keeps opening the wrong door</div>
+  <div class="locked-pop" id="lockedPop">come back later.</div>
+  <div class="midnight-lock-screen" id="midnightLockScreen">
+    <div class="midnight-lock-message">come back later.</div>
+  </div>
+
+  <div class="mobile-nav" id="mobileNav"></div>
+
+  <div class="site">
+    <aside>
+      <div>
+        <button class="brand" onclick="resetSite()">for shreya <span class="heart">♡</span></button>
+        <nav id="sideNav"></nav>
+      </div>
+      <p class="small-note">made with way too<br />much overthinking <span class="heart">♡</span></p>
+    </aside>
+
+    <main>
+      <div class="content">
+        <section id="story" class="section active"></section>
+        <section id="lost" class="section"></section>
+        <section id="truth" class="section"></section>
+        <section id="colors" class="section"></section>
+        <section id="questions" class="section"></section>
+        <section id="midnight" class="section"></section>
+        <section id="end" class="section"></section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const chapters = [
+      {
+        title: "hey bish",
+        tag: "✈ from aevy",
+        text: "i made you this because saying everything normally felt weird, and doing nothing felt worse.",
+        extra: "so yeah. click through it and pretend i’m cool for like 5 minutes 😭"
+      },
+      {
+        title: "rip instagram era",
+        tag: "discord / whatsapp / tiktok now ig",
+        text: "still cant believe your insta got banned and our chats just disappeared like that 💀",
+        extra: "we still talk on Discord, WhatsApp, and TikTok, but yeah... insta had its own vibe."
+      },
+      {
+        title: "about what i said",
+        tag: "the dumb part",
+        text: "when i said i moved on, i don’t think i said it because i stopped caring.",
+        extra: "i think i said it because i was hurt, confused, and trying to act like i was fine when i really wasn’t."
+      },
+      {
+        title: "the truth is",
+        tag: "no excuses",
+        text: "i started talking to other people and i was rude to you too. that was on me.",
+        extra: "but none of that changed the fact that i still cared about you. i was just being stupid with my feelings."
+      },
+      {
+        title: "what i want now",
+        tag: "not the same mistake twice",
+        text: "i don’t want us to lose each other because of a misunderstanding.",
+        extra: "if something goes wrong, i want us to talk properly. even if it’s uncomfortable. even if it takes time. i want us to fix things instead of guessing and hurting each other."
+      }
+    ];
+
+    const navItems = [
+      ["story", "home"],
+      ["lost", "lost insta"],
+      ["truth", "what i should’ve said"],
+      ["colors", "tiny details"],
+      ["questions", "questions"],
+      ["end", "the end"]
+    ];
+
+    const instaMessages = ["message unavailable", "message unavailable", "message unavailable", "but the feeling is still here", "and i still choose you"];
+    const truthLines = ["i said i moved on.", "i acted like i didn’t care.", "i was rude when i should’ve been honest.", "but i never wanted us to become strangers.", "i still love you, Shreya."];
+    const questionList = [
+      ["hurt", "through these 10 months and 6 months 24 days of our online marriage… what hurt you the most?"],
+      ["stay", "what made you stay even after everything?"],
+      ["repeat", "what’s one thing you never want us to repeat again?"]
+    ];
+
+    let chapterIndex = 0;
+    let chatStep = 0;
+    let truthStep = 0;
+    let typingTimer = null;
+    let musicPlaying = false;
+    let midnightTab = "drive";
+    const answers = { hurt: "", stay: "", repeat: "" };
+    const formEndpoint = "https://formspree.io/f/mkoeovdw";
+
+    function lilacSVG(className = "lilac-svg") {
+      const blooms = [[20,18],[34,12],[48,20],[30,32],[48,38],[64,30],[42,52],[62,56],[78,46],[58,74],[78,76],[92,64]];
+      return `
+        <svg viewBox="0 0 120 120" class="${className}" aria-hidden="true">
+          <path d="M18 102 C38 78, 58 56, 98 18" stroke="#6b5b75" stroke-width="3" fill="none" opacity="0.55" />
+          <path d="M42 72 C30 67, 22 58, 18 48" stroke="#7a6a85" stroke-width="2" fill="none" opacity="0.35" />
+          <path d="M62 54 C78 50, 88 42, 96 30" stroke="#7a6a85" stroke-width="2" fill="none" opacity="0.35" />
+          ${blooms.map(([x,y]) => `
+            <g opacity="0.92">
+              <circle cx="${x}" cy="${y-3}" r="4" fill="#d8b4fe" />
+              <circle cx="${x+3}" cy="${y}" r="4" fill="#c8a2c8" />
+              <circle cx="${x}" cy="${y+3}" r="4" fill="#e9d5ff" />
+              <circle cx="${x-3}" cy="${y}" r="4" fill="#d8b4fe" />
+              <circle cx="${x}" cy="${y}" r="1.5" fill="#fff7ed" opacity="0.8" />
+            </g>`).join("")}
+        </svg>`;
+    }
+
+    document.getElementById("bgLilacOne").innerHTML = lilacSVG("lilac-svg");
+    document.getElementById("bgLilacTwo").innerHTML = lilacSVG("lilac-svg");
+
+    function isMidnightUnlocked() {
+      const now = new Date();
+
+      const bangladeshTime = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Dhaka",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      }).formatToParts(now);
+
+      const hour = parseInt(bangladeshTime.find(p => p.type === "hour")?.value || "0");
+      const minute = parseInt(bangladeshTime.find(p => p.type === "minute")?.value || "0");
+
+      const minutesNow = hour * 60 + minute;
+      const unlockAt = 2 * 60 + 14;
+      const lockAt = 5 * 60;
+
+      return minutesNow >= unlockAt && minutesNow < lockAt;
+    }
+
+    function updateMidnightState() {
+      const unlocked = isMidnightUnlocked();
+      const activeSection = document.querySelector(".section.active")?.id;
+
+      document.body.classList.toggle("midnight-unlocked", unlocked);
+      document.body.classList.toggle("midnight-locked", activeSection === "midnight" && !unlocked);
+
+      const hint = document.getElementById("nightHint");
+      if (hint) hint.textContent = "02:14 keeps opening the wrong door";
+
+      return unlocked;
+    }
+
+    function makeNav() {
+      const side = document.getElementById("sideNav");
+      const mobile = document.getElementById("mobileNav");
+      side.innerHTML = "";
+      mobile.innerHTML = "";
+
+      const unlocked = updateMidnightState();
+      const visibleNavItems = [
+        ...navItems.slice(0, -1),
+        ["midnight", "02:14"],
+        navItems[navItems.length - 1]
+      ];
+
+      visibleNavItems.forEach(([key, label]) => {
+        const b1 = document.createElement("button");
+        b1.className = `nav-btn ${key === "midnight" && unlocked ? "unlocked-tab" : ""}`;
+        b1.textContent = label;
+        b1.onclick = () => showSection(key);
+        b1.dataset.key = key;
+        side.appendChild(b1);
+
+        const b2 = b1.cloneNode(true);
+        b2.onclick = () => showSection(key);
+        mobile.appendChild(b2);
+      });
+    }
+
+    function showLockedMessage() {
+      const pop = document.getElementById("lockedPop");
+      if (!pop) return;
+      pop.classList.add("show");
+      setTimeout(() => pop.classList.remove("show"), 1800);
+    }
+
+    function setActiveNav(mode) {
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.key === mode);
+      });
+    }
+
+    function showSection(mode) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.body.classList.toggle("midnight-active", mode === "midnight");
+      document.body.classList.toggle("midnight-locked", mode === "midnight" && !isMidnightUnlocked());
+      const target = document.getElementById(mode);
+      if (!target) {
+        console.warn(`Missing section: ${mode}`);
+        return;
+      }
+
+      target.classList.add("active");
+      setActiveNav(mode);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (mode === "story") renderStory();
+      if (mode === "lost") renderLost();
+      if (mode === "truth") renderTruth();
+      if (mode === "colors") renderColors();
+      if (mode === "questions") renderQuestions();
+      if (mode === "midnight") renderMidnight();
+      if (mode === "end") renderEnd();
+    }
+
+    function typeText(el, text) {
+      clearInterval(typingTimer);
+      if (!el) return;
+      let i = 0;
+      el.innerHTML = `<span class="cursor">|</span>`;
+      typingTimer = setInterval(() => {
+        el.innerHTML = `${text.slice(0, i + 1)}<span class="cursor">|</span>`;
+        i++;
+        if (i >= text.length) clearInterval(typingTimer);
+      }, 22);
+    }
+
+    function renderStory() {
+      const c = chapters[chapterIndex];
+      const el = document.getElementById("story");
+      el.innerHTML = `
+        <p class="tag">${c.tag}</p>
+        <h1>${c.title} <span class="heart">♡</span></h1>
+        <div class="line"></div>
+        <div class="text-block">
+          <p class="main-text" id="typedText"></p>
+          <p class="sub-text">${c.extra}</p>
+          ${chapterIndex === 0 ? `<button class="tiny-secret" onclick="showSecret()">tiny secret ♡</button><p id="secret" class="secret-message">you found it btw. i still adore you idiot.</p>` : ""}
+        </div>
+        <div class="button-row">
+          ${chapterIndex > 0 ? `<button class="pill" onclick="chapterIndex--; renderStory()">back</button>` : ""}
+          <button class="pill primary" onclick="nextStory()">${chapterIndex === chapters.length - 1 ? "next part" : "next"} ›</button>
+        </div>`;
+      typeText(document.getElementById("typedText"), c.text);
+    }
+
+    function showSecret() {
+      const secret = document.getElementById("secret");
+      if (secret) secret.classList.add("show");
+    }
+
+    function nextStory() {
+      if (chapterIndex === chapters.length - 1) showSection("lost");
+      else { chapterIndex++; renderStory(); }
+    }
+
+    function renderLost() {
+      const el = document.getElementById("lost");
+      const bubbles = instaMessages.slice(0, chatStep + 1).map((msg, i) => `<div class="bubble ${i % 2 === 0 ? "left" : "right"}">${msg}</div>`).join("");
+      el.innerHTML = `
+        <p class="tag">lost insta</p>
+        <h1>our lost chat <span class="heart">♡</span></h1>
+        <div class="line"></div>
+        <p class="sub-text">press the button and watch insta be useless again.</p>
+        <div class="chat-box">${bubbles}</div>
+        <div class="button-row"><button class="pill primary" onclick="nextChat()">${chatStep < instaMessages.length - 1 ? "recover next message" : "continue"}</button></div>`;
+    }
+
+    function nextChat() {
+      if (chatStep < instaMessages.length - 1) { chatStep++; renderLost(); }
+      else showSection("truth");
+    }
+
+    function renderTruth() {
+      const el = document.getElementById("truth");
+      el.innerHTML = `
+        <p class="tag">the truth</p>
+        <h1>what i should’ve said</h1>
+        <div class="line"></div>
+        <div class="truth-box"><p class="truth-line">${truthLines[truthStep]}</p></div>
+        <button class="pill primary" onclick="nextTruth()">${truthStep < truthLines.length - 1 ? "next truth" : "tiny details"}</button>`;
+    }
+
+    function nextTruth() {
+      if (truthStep < truthLines.length - 1) { truthStep++; renderTruth(); }
+      else showSection("colors");
+    }
+
+    function renderColors() {
+      const cards = [
+        ["black", "#050505", "♡", "white"],
+        ["white", "#f8f6f2", "♡", "black"],
+        ["lavender", "#d8b4fe", "♡", "white"],
+        ["baby pink", "#f9a8d4", "♡", "white"],
+        ["lilac flowers", "#c8a2c8", lilacSVG("lilac-svg"), "white"]
+      ];
+      document.getElementById("colors").innerHTML = `
+        <p class="tag">tiny details</p>
+        <h1>colors <span class="heart">♡</span></h1>
+        <div class="line"></div>
+        <p class="sub-text" style="max-width:900px">idk if you realized already but i literally made this whole website using your favorite colors 😭 black, white, lavender and baby pink just remind me of you now. and yeah, i added lilacs too because you’ve been liking them recently.</p>
+        <div class="colors-grid">
+          ${cards.map(([name, bg, inner, color]) => `
+            <div class="color-card">
+              <div class="swatch" style="background:${bg}; color:${color}; ${name === "black" ? "border:1px solid rgba(255,255,255,.15)" : ""}">${inner}</div>
+              <p class="swatch-name">${name}</p>
+            </div>`).join("")}
+        </div>
+        <p style="text-align:center;color:var(--lavender);letter-spacing:.05em;margin-top:56px">soft. simple. lilac-coded. basically you.</p>
+        <div style="text-align:center;margin-top:30px"><button class="pill primary" onclick="showSection('questions')">questions</button></div>`;
+    }
+
+    function renderQuestions() {
+      document.getElementById("questions").innerHTML = `
+        <p class="tag">questions</p>
+        <h1>before you leave</h1>
+        <div class="line"></div>
+        <div class="questions-wrap">
+          ${questionList.map(([key, q]) => `
+            <div class="question-card">
+              <p>${q}</p>
+              <textarea id="answer-${key}" placeholder="write here...">${answers[key]}</textarea>
+            </div>`).join("")}
+        </div>
+        <div class="button-row">
+          <button class="pill primary" onclick="submitAnswers()" id="sendBtn">send answers</button>
+          <button class="pill" onclick="saveAnswers(); showSection('end')">final message</button>
+        </div>
+        <p class="status" id="status"></p>`;
+    }
+
+    function saveAnswers() {
+      questionList.forEach(([key]) => answers[key] = document.getElementById(`answer-${key}`)?.value || "");
+    }
+
+    async function submitAnswers() {
+      saveAnswers();
+      const btn = document.getElementById("sendBtn");
+      const status = document.getElementById("status");
+      if (!btn || !status) return;
+      btn.textContent = "sending...";
+      try {
+        const res = await fetch(formEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ ...answers, sentFrom: "Shreya gift website" })
+        });
+        if (!res.ok) throw new Error("failed");
+        btn.textContent = "sent to aevy ♡";
+        status.className = "status";
+        status.textContent = "answers sent. now go finish the website idiot ♡";
+      } catch (e) {
+        btn.textContent = "send answers";
+        status.className = "status error";
+        status.textContent = "it didn’t send. check the formspree link or try again.";
+      }
+    }
+
+    function setMidnightTab(tab) {
+      midnightTab = tab;
+      renderMidnight();
+    }
+
+    function renderMidnight() {
+      const content = {
+        drive: {
+          title: "midnight drive",
+          lines: [
+            "i think about taking you on a long drive at midnight.",
+            "not even doing anything crazy. just music playing, road lights passing, and you beside me for once.",
+            "i’d probably act normal but in my head i’d be thinking, damn, she’s actually here."
+          ]
+        },
+        normal: {
+          title: "a normal day",
+          lines: [
+            "i don’t even need some perfect plan with you.",
+            "i wanna cook with you, waste time with you, talk about the most random useless stuff with you.",
+            "i think being around you for a whole day would make even boring things feel fun."
+          ]
+        },
+        future: {
+          title: "future us",
+          lines: [
+            "i secretly imagine exploring the world with you.",
+            "not just the pretty parts. the tired days, the dumb arguments, the random food stops, the little normal moments too.",
+            "like a future where it’s still us until life literally forces us apart."
+          ]
+        },
+        drift: {
+          title: "slowly losing you",
+          lines: [
+            "the scary part isn’t losing you all at once.",
+            "it’s feeling you drift away slowly and having to feel it every day like poison.",
+            "that kind of losing scares me more because i’d keep trying to act fine while noticing everything."
+          ]
+        },
+        excluded: {
+          title: "when i’m not there",
+          lines: [
+            "sometimes when you talk about your future, i notice when i’m not in it.",
+            "i know maybe you don’t mean it like that, but my brain catches it anyway.",
+            "then suddenly i’m sitting there wondering if i’m temporary in a future i keep imagining with you."
+          ]
+        },
+        jealousy: {
+          title: "the guy in my head",
+          lines: [
+            "my brain creates the worst version of every random guy near you.",
+            "like what if you meet someone who is exactly your type, easier to be with, closer to you, better at saying the right thing.",
+            "and yeah i act chill, but sometimes i’m not chill at all."
+          ]
+        },
+        distance: {
+          title: "dry texts",
+          lines: [
+            "sometimes one sudden cold reply changes my whole mood.",
+            "i know you have your own life and things going on, but my brain still turns it into a warning sign.",
+            "i hate that i overthink care like it can disappear in one normal day."
+          ]
+        },
+        movie: {
+          title: "stupid movie scene",
+          lines: [
+            "this one is dumb but it’s real.",
+            "i once imagined you getting robbed and me showing up like some hero in a movie scene 💀",
+            "my brain is unserious but apparently even my delusions still involve protecting you."
+          ]
+        },
+        honest: {
+          title: "the honest part",
+          lines: [
+            "i don’t think you fully know how much i love you.",
+            "how much i want this to be real, not just online, not just texts, not just waiting.",
+            "i’d choose you over anyone. even after all this overthinking."
+          ]
+        }
+      };
+
+      const current = content[midnightTab] || content.drive;
+      document.getElementById("midnight").innerHTML = `
+        <div class="midnight-card" id="midnightCard">
+          <div class="moon"></div>
+          <div class="cloud one"></div>
+          <div class="cloud two"></div>
+
+          <h1 class="midnight-title">02:14</h1>
+          <div class="midnight-sub">the thoughts i don’t say out loud.<br>the ones that get louder when everything goes quiet.</div>
+
+          <div class="midnight-tabs">
+            <button class="midnight-tab ${midnightTab === "drive" ? "active" : ""}" onclick="setMidnightTab('drive')">long drive</button>
+            <button class="midnight-tab ${midnightTab === "normal" ? "active" : ""}" onclick="setMidnightTab('normal')">normal day</button>
+            <button class="midnight-tab ${midnightTab === "future" ? "active" : ""}" onclick="setMidnightTab('future')">future us</button>
+            <button class="midnight-tab ${midnightTab === "drift" ? "active" : ""}" onclick="setMidnightTab('drift')">drifting</button>
+            <button class="midnight-tab ${midnightTab === "excluded" ? "active" : ""}" onclick="setMidnightTab('excluded')">not in it</button>
+            <button class="midnight-tab ${midnightTab === "jealousy" ? "active" : ""}" onclick="setMidnightTab('jealousy')">what if him</button>
+            <button class="midnight-tab ${midnightTab === "distance" ? "active" : ""}" onclick="setMidnightTab('distance')">cold replies</button>
+            <button class="midnight-tab ${midnightTab === "movie" ? "active" : ""}" onclick="setMidnightTab('movie')">movie scene</button>
+            <button class="midnight-tab ${midnightTab === "honest" ? "active" : ""}" onclick="setMidnightTab('honest')">honest part</button>
+          </div>
+
+          <div class="midnight-panel">
+            <p class="midnight-small">${midnightTab}</p>
+            <h2>${current.title}</h2>
+            ${current.lines.map(line => `<p class="midnight-line">${line}</p>`).join("")}
+          </div>
+
+          <div class="button-row" style="margin-top:34px; position:relative; z-index:2">
+            <button class="pill" onclick="showSection('end')">leave midnight</button>
+          </div>
+        </div>`;
+
+      const card = document.getElementById("midnightCard");
+      if (card) {
+        card.onmousemove = (event) => {
+          const rect = card.getBoundingClientRect();
+          const x = ((event.clientX - rect.left) / rect.width) * 100;
+          const y = ((event.clientY - rect.top) / rect.height) * 100;
+          card.style.setProperty("--mx", `${x}%`);
+          card.style.setProperty("--my", `${y}%`);
+        };
+      }
+    }
+
+    function renderEnd() {
+      document.getElementById("end").innerHTML = `
+        <p class="tag">the end</p>
+        <h1>for you</h1>
+        <div class="line"></div>
+        <div class="final-card">
+          ${lilacSVG("lilac-svg")}
+          <p>Shreya, i know i said i moved on, but i was being dumb. i still care, i still love you, and i don’t want us to lose each other over misunderstandings. i want us to communicate, fix things, and stay together properly even if your insta got banned and now our chats have to survive on Discord, WhatsApp, and TikTok.</p>
+        </div>
+        <div class="button-row"><button class="pill" onclick="resetSite()">↻ replay</button></div>`;
+    }
+
+    function resetSite() {
+      chapterIndex = 0;
+      chatStep = 0;
+      truthStep = 0;
+      showSection("story");
+    }
+
+    function setupPetals() {
+      const wrap = document.getElementById("petals");
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement("span");
+        p.className = "petal";
+        p.style.left = `${(i * 19) % 100}vw`;
+        p.style.width = `${7 + (i % 4) * 2}px`;
+        p.style.height = `${5 + (i % 3) * 2}px`;
+        p.style.animationDuration = `${12 + (i % 5)}s`;
+        p.style.animationDelay = `${i * 0.55}s`;
+        wrap.appendChild(p);
+      }
+    }
+
+    function setupStars() {
+      const wrap = document.getElementById("stars");
+      for (let i = 0; i < 36; i++) {
+        const s = document.createElement("span");
+        s.className = "star";
+        s.style.left = `${(i * 29) % 100}vw`;
+        s.style.top = `${(i * 47) % 100}vh`;
+        s.style.animationDuration = `${2.5 + (i % 5) * 0.7}s`;
+        s.style.animationDelay = `${i * 0.17}s`;
+        wrap.appendChild(s);
+      }
+    }
+
+    document.getElementById("musicBtn").onclick = async () => {
+      const audio = document.getElementById("audio");
+      try {
+        if (musicPlaying) {
+          audio.pause();
+          musicPlaying = false;
+          document.getElementById("musicBtn").textContent = "🔈 play music";
+        } else {
+          audio.currentTime = 88;
+          await audio.play();
+          musicPlaying = true;
+          document.getElementById("musicBtn").textContent = "🔇 pause music";
+        }
+      } catch (e) {
+        alert("music didn’t load. try again or check the mp3 link.");
+      }
+    };
+
+    makeNav();
+    setupPetals();
+    setupStars();
+    updateMidnightState();
+    showSection("story");
+    setInterval(() => {
+      makeNav();
+      updateMidnightState();
+      setActiveNav(document.querySelector(".section.active")?.id || "story");
+    }, 60000);
+  </script>
+</body>
+</html>
